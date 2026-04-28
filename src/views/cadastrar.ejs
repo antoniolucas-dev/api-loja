@@ -1,0 +1,16 @@
+<form method="POST" action="/livros/cadastrar">
+    <label>Título: <input type="text" name="titulo" required></label>
+    <label>Autor: <input type="text" name="autor" required></label>
+    <label>Ano: <input type="number" name="ano" min="1000" max="2026" required></label>
+    <label>Gênero:
+      <select name="genero">
+        <option>Romance</option>
+        <option>Distopia</option>
+        <option>Fábula</option>
+        <option>Ficção</option>
+      </select>
+    </label>
+    <label>Disponível: <input type="checkbox" name="disponivel"></label>
+    <button type="submit">Cadastrar</button>
+  </form>
+  

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Livros</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        button { cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Livros</h1>
+
+    <% if (query && query.sucesso === "true") { %>
+        <p style="color: green;">Livro cadastrado com sucesso!</p>
+    <% } %>
+
+    <% if (livros.length === 0) { %>
+        <p>Nenhum livro encontrado no acervo.</p>
+    <% } else { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Ano</th>
+                    <th>Gênero</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% livros.forEach(livro => { %>
+                    <tr>
+                        <td><%= livro.id %></td>
+                        <td><%= livro.titulo %></td>
+                        <td><%= livro.autor %></td>
+                        <td><%= livro.ano %></td>
+                        <td><%= livro.genero %></td>
+                        <td>
+                            <% if (livro.disponivel) { %>
+                                Disponível
+                            <% } else { %>
+                                Emprestado
+                            <% } %>
+                        </td>
+                        <td>
+                            <form method="POST" action="/livros/<%= livro.id %>/excluir" style="display:inline">
+                                <button type="submit" onclick="return confirm('Tem certeza?')">
+                                    Excluir
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } %>
+
+    <br>
+
+    <a href="/pagina/cadastrar">Cadastrar Novo Livro</a>
+
+    <br><br>
+    <a href="/">Voltar para Início</a>
+</body>
+</html>
